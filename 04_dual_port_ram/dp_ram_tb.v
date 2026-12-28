@@ -1,4 +1,3 @@
-// Lines 1-3 were cropped in the source screenshot; reconstructed module header and parameters.
 module tb;
     parameter DATA_WIDTH = 8;
     parameter ADDR_WIDTH = 4;
@@ -69,7 +68,7 @@ module tb;
         rd_en = 0;
         rd_en = 1;
         rd_addr = 4'd5;
-        @(negedge clk); // Added missing semicolon from source screenshot line 56
+        @(negedge clk);
         rd_en = 0;
         @(negedge clk);
         $finish;

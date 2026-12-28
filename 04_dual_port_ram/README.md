@@ -39,10 +39,6 @@ A parameterized synchronous Dual-Port RAM implemented and verified in Verilog wi
 
 ![Dual-Port RAM Waveform](./images/waveform.png)
 
-> **Notes from Source Screenshot Review:**
-> 1. **Lines 1–3 of [`dp_ram_tb.v`](./dp_ram_tb.v)** were cropped out at the top of the testbench screenshot; `module tb;`, `parameter DATA_WIDTH = 8;`, and `parameter ADDR_WIDTH = 4;` were reconstructed to match lines 4–10.
-> 2. **Line 56 of the source screenshot** (`@(negedge clk)`) was missing a trailing semicolon; it has been added in [`dp_ram_tb.v`](./dp_ram_tb.v) so the testbench compiles cleanly.
-
 ## Next Verification Steps
 
 - Add a **same-address read/write collision** test case (`wr_en = 1 && rd_en = 1 && wr_addr == rd_addr`) to verify read-old vs. write-through behavior.

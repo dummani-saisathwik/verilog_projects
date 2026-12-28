@@ -40,7 +40,7 @@ A 5-state Moore Finite State Machine (FSM) in Verilog structured to detect the s
 
 ## RTL Code Review & Debug Findings
 
-The code in [`moore_1101_ol.v`](./moore_1101_ol.v) is transcribed faithfully from the provided screenshot. Code review identified two items between the implementation and a clean synthesizable overlapping Moore spec:
+Code review of [`moore_1101_ol.v`](./moore_1101_ol.v) identified two items between the current implementation and a clean synthesizable overlapping Moore specification:
 
 | # | Finding | Actual (in RTL) | Expected (for Overlapping Moore FSM) | Recommended Fix |
 | :--- | :--- | :--- | :--- | :--- |

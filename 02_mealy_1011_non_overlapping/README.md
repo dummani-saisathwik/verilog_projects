@@ -42,7 +42,7 @@ When in `S3` and `din == 1`, `dout` is driven to `1'b1` (registered) and the FSM
 
 ### Verification Finding
 
-> In [`mealy_1011_non_ol.v`](./mealy_1011_non_ol.v) (line 15; line 11 in the source screenshot), `dout <= 1'b0;` is placed at the start of the `else` block, so each `1011` detection produces a **1-clock-cycle registered pulse**. The waveform screenshot above is reproduced directly from the provided document.
+> In [`mealy_1011_non_ol.v`](./mealy_1011_non_ol.v) (line 15), `dout <= 1'b0;` is placed at the start of the `else` block, so each `1011` detection produces a **1-clock-cycle registered pulse**.
 
 ## Next Verification Steps
 
