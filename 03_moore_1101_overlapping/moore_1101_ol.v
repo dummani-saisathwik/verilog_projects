@@ -10,9 +10,7 @@ module seq_det (
     always @(posedge clk or posedge rst) begin
         if (rst) begin
             state <= S0;
-            dout  <= 1'b0;
         end else begin
-            dout <= 1'b0;
             case (state)
                 S0: if (din)
                         state <= S1;
@@ -31,7 +29,7 @@ module seq_det (
                     else
                         state <= S0;
                 S4: if (din)
-                        state <= S0;
+                        state <= S2;
                     else
                         state <= S0;
                 default: state <= S0;
