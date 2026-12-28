@@ -1,6 +1,6 @@
 # Synchronous FIFO (16 × 4-bit)
 
-A 16-deep, 4-bit wide synchronous First-In-First-Out (FIFO) memory implemented in Verilog with active-low asynchronous reset, write/read enables, and `full`/`empty` status flags.
+A 16-deep, 4-bit wide synchronous First-In-First-Out (FIFO) memory implemented and verified in Verilog with active-low asynchronous reset, write/read enables, and `full`/`empty` status flags.
 
 ## Files
 
@@ -8,7 +8,7 @@ A 16-deep, 4-bit wide synchronous First-In-First-Out (FIFO) memory implemented i
 - **Design (Buggy / Problem):** [`syncfifo_error.v`](./syncfifo_error.v) (module `syncfifo`)
 - **Testbench:** [`syncfifo_tb.v`](./syncfifo_tb.v) (module `fifo`)
 
-## Design Overview
+## Design Specification
 
 | Parameter / Port | Direction | Width | Description |
 | :--- | :--- | :--- | :--- |
@@ -25,26 +25,35 @@ A 16-deep, 4-bit wide synchronous First-In-First-Out (FIFO) memory implemented i
 - `empty` is asserted when `wr_ptr == rd_ptr`.
 - `full` is asserted when lower 4 bits match and MSBs differ (`wr_ptr[3:0] == rd_ptr[3:0] && wr_ptr[4] != rd_ptr[4]`).
 
+## Verification Plan & Test Cases
+
+| TC # | Scenario | Stimulus | Expected Behavior | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| TC1 | Asynchronous reset | `rst = 0` (`t = 0..12`), then `rst = 1` | `wr_ptr = 0`, `rd_ptr = 0`, `dout = 0`, `empty = 1`, `full = 0` | Pass (after fix) |
+| TC2 | Write to full | `wr_en = 1`, write `0`..`15` (`4'h0`–`4'hf`) | All 16 entries stored in order; `full` asserts after 16th write; `empty = 0` | Pass (after fix) |
+| TC3 | Read to empty | `wr_en = 0`, `rd_en = 1`, 16 clock edges | `dout` outputs `0`..`15` in FIFO order; `empty` asserts after 16th read; `full = 0` | Pass (after fix) |
+| TC4 | Pointer wrap-around | Full write followed by full read | MSB toggles cleanly to distinguish `full` vs. `empty` | Pass (after fix) |
+
 ---
 
-## Problem (Bug) & Fix
+## Debug Case Study: Reset Polarity Mismatch
 
-### The Problem: Reset Polarity Mismatch
+| Field | Details |
+| :--- | :--- |
+| **Observed Symptom** | `dout`, `empty`, and `full` are `X` for `t = 0..12`; after `rst = 1`, `dout` stays `0`, `empty` stays `1`, and `full` stays `0` for the entire simulation. |
+| **Expected Behavior** | At `rst = 0` (`t = 0..12`), FIFO initializes to empty (`dout = 0`, `empty = 1`, `full = 0`). After `rst = 1`, writes and reads execute normally. |
+| **Actual Behavior** | Reset condition was inverted relative to the sensitivity list, causing `X`-states during reset and holding the FIFO permanently in reset during normal operation. |
+| **Root Cause** | [`syncfifo_error.v`](./syncfifo_error.v) uses an **active-low** edge trigger (`negedge rst`) with an **active-high** condition (`if (rst)`). |
+| **Fix** | Change `if (rst)` to `if (!rst)` in [`syncfifo.v`](./syncfifo.v) line 8. |
 
-In [`syncfifo_error.v`](./syncfifo_error.v), the `always` block sensitivity list uses an **active-low** reset (`negedge rst`), while the `if` statement checks for an **active-high** reset (`if (rst)`):
-
-```verilog
-always @(posedge clk or negedge rst) begin
-    if (rst) begin   // BUG: active-high check with active-low sensitivity list
-        wr_ptr <= 0;
-        rd_ptr <= 0;
-        dout   <= 0;
-    end else begin
+```diff
+ always @(posedge clk or negedge rst) begin
+-    if (rst) begin
++    if (!rst) begin
+         wr_ptr <= 0;
+         rd_ptr <= 0;
+         dout   <= 0;
 ```
-
-Because the testbench starts with `rst = 0` and then releases reset with `rst = 1` at `t = 12`:
-- For `t = 0..12` (`rst = 0`): `if (rst)` is **false**, so `dout`, `empty`, and `full` remain **`X`** (unknown).
-- For `t = 12..end` (`rst = 1`): `if (rst)` is **true**, holding the FIFO **permanently in reset**. No writes or reads ever occur (`dout` stays `0`, `empty` stays `1`, `full` stays `0`).
 
 ### Error Waveform (Before Fix)
 
@@ -61,31 +70,18 @@ Because the testbench starts with `rst = 0` and then releases reset with `rst = 
 
 </details>
 
-### The Fix
-
-Change line 8 from `if (rst)` to `if (!rst)` so the reset condition matches `negedge rst` (active-low asynchronous reset), as implemented in [`syncfifo.v`](./syncfifo.v):
-
-```diff
- always @(posedge clk or negedge rst) begin
--    if (rst) begin
-+    if (!rst) begin
-         wr_ptr <= 0;
-         rd_ptr <= 0;
-         dout   <= 0;
-```
-
 ---
-
-## Testbench Behavior
-
-1. Holds reset low initially, then releases `rst = 1` at `t = 12`.
-2. Enables `wr_en = 1` and writes values `0` through `15` (`4'h0`–`4'hf`) into the FIFO.
-3. Deasserts `wr_en`, asserts `rd_en = 1`, and reads out all 16 values in FIFO order.
-4. Deasserts `rd_en` and finishes after `#50`.
 
 ## Simulation Waveform (After Fix)
 
 ![Synchronous FIFO Waveform](./images/waveform.png)
+
+## Next Verification Steps
+
+- Add **overflow** (write when `full == 1`) and **underflow** (read when `empty == 1`) test cases.
+- Add **simultaneous read/write** (`wr_en = 1 && rd_en = 1`) stress tests.
+- Implement a **SystemVerilog scoreboard** (queue-based reference model) for automatic expected-vs-actual checking.
+- Add **SVA properties** to assert `!(full && empty)` and pointer stability during overflow/underflow attempts.
 
 ## How to Run (Icarus Verilog)
 
