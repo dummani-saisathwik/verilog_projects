@@ -55,14 +55,3 @@ A parameterized synchronous Dual-Port RAM implemented and verified in Verilog wi
 iverilog -o dp_ram_sim dp_ram.v dp_ram_tb.v
 vvp dp_ram_sim
 ```
-
-<details>
-<summary>Original Source Screenshots</summary>
-
-### Design Screenshot
-![Design Screenshot](./images/design_screenshot.png)
-
-### Testbench Screenshot
-![Testbench Screenshot](./images/tb_screenshot.png)
-
-</details>

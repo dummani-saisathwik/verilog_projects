@@ -94,14 +94,3 @@ vvp syncfifo_sim
 iverilog -o syncfifo_err_sim syncfifo_error.v syncfifo_tb.v
 vvp syncfifo_err_sim
 ```
-
-<details>
-<summary>Original Fixed Source Screenshots</summary>
-
-### Design Screenshot
-![Design Screenshot](./images/design_screenshot.png)
-
-### Testbench Screenshot
-![Testbench Screenshot](./images/tb_screenshot.png)
-
-</details>

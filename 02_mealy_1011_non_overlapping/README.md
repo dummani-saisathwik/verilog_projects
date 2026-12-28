@@ -56,14 +56,3 @@ When in `S3` and `din == 1`, `dout` is driven to `1'b1` (registered) and the FSM
 iverilog -o mealy_sim mealy_1011_non_ol.v mealy_1011_non_ol_tb.v
 vvp mealy_sim
 ```
-
-<details>
-<summary>Original Source Screenshots</summary>
-
-### Design Screenshot
-![Design Screenshot](./images/design_screenshot.png)
-
-### Testbench Screenshot
-![Testbench Screenshot](./images/tb_screenshot.png)
-
-</details>

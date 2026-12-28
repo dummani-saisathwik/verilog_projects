@@ -59,14 +59,3 @@ The code in [`moore_1101_ol.v`](./moore_1101_ol.v) is transcribed faithfully fro
 iverilog -o moore_sim moore_1101_ol.v moore_1101_ol_tb.v
 vvp moore_sim
 ```
-
-<details>
-<summary>Original Source Screenshots</summary>
-
-### Design Screenshot
-![Design Screenshot](./images/design_screenshot.png)
-
-### Testbench Screenshot
-![Testbench Screenshot](./images/tb_screenshot.png)
-
-</details>
