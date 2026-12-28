@@ -59,17 +59,6 @@ A 16-deep, 4-bit wide synchronous First-In-First-Out (FIFO) memory implemented a
 
 ![Buggy Synchronous FIFO Waveform](./images/error_waveform.png)
 
-<details>
-<summary>Error Source Screenshots</summary>
-
-#### Buggy Design Screenshot
-![Error Design Screenshot](./images/error_design_screenshot.png)
-
-#### Testbench Screenshot
-![Error Testbench Screenshot](./images/error_tb_screenshot.png)
-
-</details>
-
 ---
 
 ## Simulation Waveform (After Fix)
