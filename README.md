@@ -1,6 +1,6 @@
 # Verilog RTL Design & Functional Verification Projects
 
-A portfolio of four digital hardware projects written in Verilog HDL, demonstrating the full entry-level **Silicon Verification workflow**: translating specifications into RTL and testbenches, predicting clock-edge and reset behavior, analyzing **Cadence Verdi (`nWave`)** simulation evidence, isolating root-cause defects, and documenting findings clearly under Git version control.
+A portfolio of four digital hardware projects written in Verilog HDL, demonstrating the full entry-level **Silicon Verification workflow**: translating specifications into RTL and testbenches, predicting clock-edge and reset behavior, analyzing **Synopsys Verdi (`nWave`)** simulation evidence, isolating root-cause defects, and documenting findings clearly under Git version control.
 
 ## Projects
 
@@ -57,7 +57,7 @@ verilog_projects/
 
 ## Simulation
 
-Waveforms were captured in **Cadence Verdi (`nWave`)**. Each project can also be simulated using **Icarus Verilog**:
+Waveforms were captured in **Synopsys Verdi (`nWave`)**. Each project can also be simulated using **Icarus Verilog**:
 
 ```bash
 iverilog -o sim <design_file>.v <testbench_file>.v
